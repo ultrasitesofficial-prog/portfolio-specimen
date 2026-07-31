@@ -1,0 +1,58 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+
+# env
+.env*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel
+
+# --- Ultra Sites publish safety ---
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+.turbo/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+
+# --- Ultra Sites publish safety ---
+node_modules/
+.next/
+out/
+build/
+dist/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+.turbo/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example

@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  UltraSite — Specimen Edition tokens                                 */
+/*  Ink navy ground · off-white type · lavender body · periwinkle      */
+/*  accent · one gold spark. Flat surfaces, hairlines, no glow.        */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* "night" not "base": text-base must stay a font-size utility */
+  --color-night: #0b0e1c;
+  --color-ink: #0f1117;
+  --color-panel: #10141f;
+  --color-raised: #151a2b;
+  --color-fg: #eef1fb;
+  --color-muted: #b9bfe6;
+  --color-faint: #7c82b4;
+  --color-line: #ffffff14;
+  --color-line-strong: #ffffff29;
+  --color-accent: #7a87ff;
+  --color-gold: #f2cf63;
+  --color-indigo: #161c56;
+
+  --font-sans: "Mona Sans Variable", "Mona Sans", ui-sans-serif, system-ui,
+    -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 36s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes marquee-reverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.78); }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-night);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent) 45%, transparent);
+    color: var(--color-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #ffffff1f;
+    border-radius: 8px;
+    border: 3px solid var(--color-night);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff33;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Custom cursor active: hide the native one (fine pointers only) */
+@media (pointer: fine) {
+  html.cursor-fx,
+  html.cursor-fx * {
+    cursor: none !important;
+  }
+  html.cursor-fx input,
+  html.cursor-fx textarea,
+  html.cursor-fx select {
+    cursor: text !important;
+  }
+}
+
+/* Lenis smooth-scroll plumbing */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 74rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Tiny caps label — the specimen eyebrow */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  /* Display voice — Mona Sans pushed wide and heavy */
+  .display {
+    font-variation-settings: "wght" 790, "wdth" 110;
+    letter-spacing: -0.02em;
+    transition: font-variation-settings 0.6s var(--ease-out-expo);
+  }
+
+  /* Mega voice — hero / poster capitals */
+  .mega {
+    font-variation-settings: "wght" 850, "wdth" 118;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    line-height: 0.86;
+  }
+
+  .edge-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+
+  /* Underline that slides in from the left on hover */
+  .link-underline {
+    position: relative;
+  }
+  .link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* The hero's deep indigo field — flat, rich, no texture */
+  .indigo-field {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #1b2268 0%, #131850 42%, #0b0e2e 78%, var(--color-night) 100%);
+  }
+
+  /* The closing violet field */
+  .violet-field {
+    background:
+      radial-gradient(110% 100% at 50% 100%, #2f2560 0%, #221b49 45%, var(--color-night) 100%);
+  }
+}
